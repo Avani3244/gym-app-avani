@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Classes</title>
+</head>
+<body>
+
+<h1>Gym Classes</h1>
+
+<a href="/add">Add New Class</a><br><br>
+<a href="/report">View Report</a><br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Trainer</th>
+        <th>Date</th>
+        <th>Duration</th>
+        <th>Capacity</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for c in classes %}
+    <tr>
+        <td>{{ c.class_id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.trainer }}</td>
+        <td>{{ c.date }}</td>
+        <td>{{ c.duration }}</td>
+        <td>{{ c.capacity }}</td>
+        <td>
+            <a href="/edit/{{ c.class_id }}">Edit</a> |
+            <a href="/delete/{{ c.class_id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

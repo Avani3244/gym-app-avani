@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report</title>
+</head>
+<body>
+
+<h1>Class Report</h1>
+
+<form method="POST">
+
+    Start Date:
+    <input type="text" name="start_date"><br><br>
+
+    End Date:
+    <input type="text" name="end_date"><br><br>
+
+    Trainer:
+    <select name="trainer">
+        <option value="">All</option>
+        {% for t in trainers %}
+            <option value="{{ t[0] }}">{{ t[0] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Generate Report</button>
+</form>
+
+<hr>
+
+<h2>Results</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Trainer</th>
+        <th>Date</th>
+        <th>Duration</th>
+    </tr>
+
+    {% for c in results %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.trainer }}</td>
+        <td>{{ c.date }}</td>
+        <td>{{ c.duration }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Statistics</h2>
+
+<p>Total Classes: {{ total_classes }}</p>
+<p>Average Duration: {{ avg_duration }}</p>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

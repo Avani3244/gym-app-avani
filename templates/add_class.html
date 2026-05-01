@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add/Edit Class</title>
+</head>
+<body>
+
+<h1>{{ 'Edit Class' if c else 'Add New Class' }}</h1>
+
+<form method="POST">
+    Name: <input type="text" name="name" value="{{ c.name if c else '' }}"><br><br>
+    Trainer: <input type="text" name="trainer" value="{{ c.trainer if c else '' }}"><br><br>
+    Date: <input type="text" name="date" value="{{ c.date if c else '' }}"><br><br>
+    Duration: <input type="number" name="duration" value="{{ c.duration if c else '' }}"><br><br>
+    Capacity: <input type="number" name="capacity" value="{{ c.capacity if c else '' }}"><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/">Back</a>
+
+</body>
+</html>
